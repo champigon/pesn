@@ -152,14 +152,20 @@ class MainActivity : Activity(), Choreographer.FrameCallback {
         val empty = label("Ничего не найдено", 16f, muted).apply { gravity = Gravity.CENTER }
         frame.addView(empty, FrameLayout.LayoutParams(-1, -1)); list.emptyView = empty
         root.addView(frame, LinearLayout.LayoutParams(-1, 0, 1f))
-        val card = column().apply { background = rounded(Color.rgb(234, 241, 237), 14); setPadding(dp(15), dp(13), dp(15), dp(13)) }
+        val card = column().apply {  }
         
         info = label("", 11f, muted)
         
         update = button("Обновить сборник", "update") { refresh() }
-        card.addView(update, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(10) })
-        root.addView(card, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
+        card.addView(update, LinearLayout.LayoutParams(-1, dp(48)))
+        root.addView(card, LinearLayout.LayoutParams(-1, dp(48)))
         status = label("", 12f, muted).apply { tag = "status"; setPadding(0, dp(7), 0, 0); gravity = Gravity.CENTER }
+        status.visibility = View.GONE
+        status.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun afterTextChanged(s: Editable?) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) { status.visibility = if (s.isNullOrBlank()) View.GONE else View.VISIBLE }
+        })
         root.addView(status)
         installRoot(root)
         search.addTextChangedListener(object : TextWatcher {
