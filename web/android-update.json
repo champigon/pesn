@@ -1,6 +1,6 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0.0",
-  "apkUrl": "https://github.com/champigon/pesn/releases/download/android-v1.0.0/pesennik.apk",
-  "sha256": "78130f1db42e8dceabb3d173e1ee75551d75c2ddc78ac90aae6608e73109eef8"
+  "versionCode": 2,
+  "versionName": "1.0.1",
+  "apkUrl": "https://github.com/champigon/pesn/releases/download/android-v1.0.1/pesennik.apk",
+  "sha256": "088fe453551a316e8c11b79bb1ac868bea7d308d8e90ecb006b1ca0c839239d8"
 }
