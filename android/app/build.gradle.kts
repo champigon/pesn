@@ -6,9 +6,9 @@ android {
         applicationId = "ru.wef2000.pesennik"
         minSdk = 24
         targetSdk = 35
-        versionCode = 2
+        versionCode = 3
         if (project.hasProperty("testVersionCode")) versionCode = project.property("testVersionCode").toString().toInt()
-        versionName = "1.0.1"
+        versionName = "1.0.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { buildConfig = true }
