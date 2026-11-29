@@ -153,13 +153,13 @@ class MainActivity : Activity(), Choreographer.FrameCallback {
         frame.addView(empty, FrameLayout.LayoutParams(-1, -1)); list.emptyView = empty
         root.addView(frame, LinearLayout.LayoutParams(-1, 0, 1f))
         val card = column().apply { background = rounded(Color.rgb(234, 241, 237), 14); setPadding(dp(15), dp(13), dp(15), dp(13)) }
-        card.addView(label("Сборник с вами", 17f).apply { setTypeface(typeface, Typeface.BOLD) })
-        info = label("", 11f, muted); card.addView(info)
-        card.addView(label("Работает без интернета", 12f, green).apply { tag = "offline"; setPadding(0, dp(3), 0, 0) })
+        
+        info = label("", 11f, muted)
+        
         update = button("Обновить сборник", "update") { refresh() }
         card.addView(update, LinearLayout.LayoutParams(-1, dp(48)).apply { topMargin = dp(10) })
         root.addView(card, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
-        status = label("Интернет используется только по кнопке", 12f, muted).apply { tag = "status"; setPadding(0, dp(7), 0, 0); gravity = Gravity.CENTER }
+        status = label("", 12f, muted).apply { tag = "status"; setPadding(0, dp(7), 0, 0); gravity = Gravity.CENTER }
         root.addView(status)
         installRoot(root)
         search.addTextChangedListener(object : TextWatcher {
